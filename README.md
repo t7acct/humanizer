@@ -122,7 +122,9 @@ When you paste text, Humanizer shows its work: the first rewrite, a short list o
 
 Use these patterns to find passages worth editing. The research inventory covers vocabulary, syntax, rhythm, genre and voice, with study limits and examples. [Read the research and editing guide](references/research.md).
 
-For choppy prose, read across sentence boundaries. Attach qualifications to the claims they qualify, preserve deliberate pauses and keep the writer’s own cadence.
+In Codex, invoke this fork with `$tamim-humanizer`.
+
+For choppy prose, read across sentence boundaries. Move trailing details into their natural position, check long strings of asides, preserve deliberate pauses and keep the writer’s own cadence.
 
 ### A. Staging instead of stating
 

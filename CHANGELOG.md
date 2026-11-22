@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Tested choppy notices, recollections, technical updates and dialogue. Adjusted how the skill joins trailing details and handles crowded sentences. Named the fork tamim-humanizer for direct selection.
+
 - Added a research inventory and a paragraph rhythm pass with examples of when to join sentences and when to preserve a pause. Ground new detail and personal reactions in the supplied text.
 
 - Tightened `SKILL.md` and `README.md` for clarity, concision, and readability. Reworded four "After" examples (§6, §13, §15, §25) so they read naturally and avoid stock academic phrasing.
