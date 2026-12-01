@@ -10,7 +10,7 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 
 ## Key files
 
-- `SKILL.md` is the source of truth and the repo's only skill file. It contains portable YAML metadata, an account of why AI text sounds the way it does, and numbered patterns grouped in six sections and ordered by strength and frequency.
+- `SKILL.md` is the source of truth and the repo's only skill file. It contains portable YAML metadata, an account of why AI text sounds the way it does, and a workflow with measured checks, and numbered patterns grouped in six sections and ordered by strength and frequency.
 - `README.md` explains installation, use, and patterns.
 - `CHANGELOG.md` holds the release notes, newest first. Old notes keep the pattern numbers their release used.
 - `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
@@ -19,6 +19,9 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 - `package.json` makes the repo a pi package. Its `pi.skills` entry points at the repo root so pi loads the root `SKILL.md`. Do not add a `version` field; pi installs from git.
 - `agents/openai.yaml` holds the display name, short description, and default prompt for OpenAI-compatible agents.
 - `scripts/validate-package.py` checks package files and shared values.
+- `scripts/measure.py` measures a draft: rhythm, repeated sentence frames, watched phrases, voice against a sample, and facts kept by a rewrite. It uses the standard library only. `scripts/test_measure.py` holds its tests.
+- `evals/` holds test drafts and the steps for comparing two versions of the skill on them.
+- `references/research.md` lists the studies behind each instruction. `references/genres.md` holds tells specific to one kind of text, and `references/models.md` holds tells specific to one model family. The skill reads these only when it needs them, so they do not count toward the word limit.
 
 ## Rules for changes
 
@@ -28,9 +31,12 @@ Keep `SKILL.md` and `README.md` in sync.
 - **Version:** Keep the same version in `SKILL.md` under `metadata.version`, the first `CHANGELOG.md` heading, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`. Do not add a top-level `version` field to the skill.
 - **Compatibility:** Keep install and use instructions neutral across agents. Names such as Claude Code, Cursor, OpenCode, and Codex are examples, not limits.
 - **Description:** The plugin manifests use the first sentence of the `SKILL.md` description.
-- **Length:** Every word of `SKILL.md` is read on each use. The validator caps it at 5,500 words; a change that adds words should earn them.
+- **Length:** Every word of `SKILL.md` is read on each use. The validator caps it at 6,800 words; a change that adds words should earn them. Put material for one genre in `references/genres.md`.
+- **Watched phrases:** A literal phrase added to a "Watch for" list also goes in `PATTERNS` in `scripts/measure.py`, under the same pattern number and name. The tests fail when a name there does not match a `SKILL.md` heading.
+- **Evidence:** A new instruction based on a study gets a row in `references/research.md`. Open the source and confirm the figure before citing it. Mark preprints and industry reports.
 - **History:** Add a short `CHANGELOG.md` note for any behavior change or non-obvious fix.
-- **Checks:** Before publishing, run `python3 scripts/validate-package.py`, `npx skills add . --list`, and `claude plugin validate .`.
+- **Real text:** Before changing how the skill edits, run the drafts in `evals/` through the old and new versions and compare, as `evals/README.md` describes.
+- **Checks:** Before publishing, run `python3 scripts/validate-package.py`, `python3 scripts/test_measure.py`, `npx skills add . --list`, and `claude plugin validate .`.
 
 ## Writing style
 

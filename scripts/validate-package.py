@@ -148,7 +148,14 @@ if missing_patterns:
 
 # Every word of SKILL.md is read on each use, so the budget is in words.
 skill_words = len(SKILL.split())
-if skill_words > 5500:
-    raise SystemExit(f"Keep SKILL.md at 5,500 words or fewer; it has {skill_words}")
+if skill_words > 6800:
+    raise SystemExit(f"Keep SKILL.md at 6,800 words or fewer; it has {skill_words}")
+
+# SKILL.md points at these files, so a missing one breaks a step of the workflow.
+for needed in ("scripts/measure.py", "references/research.md", "references/genres.md", "references/models.md"):
+    if needed not in SKILL:
+        raise SystemExit(f"SKILL.md no longer mentions {needed}")
+    if not (ROOT / needed).is_file():
+        raise SystemExit(f"SKILL.md mentions {needed}, which is missing")
 
 print(f"Humanizer package v{skill_version} is valid")
